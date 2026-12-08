@@ -10,17 +10,148 @@
 
 .download{background:#2458a6;color:white;
 text-decoration:none;font-weight:600}
+
+details {
+    border-top: 1px solid #e3e7ef;
+    padding: 14px 0;
+}
+summary {
+    cursor: pointer;
+    font-weight: 600;
+    color: #2458a6;
+}
+details p, details li {
+    line-height: 1.65;
+}
+details ol {
+    padding-left: 24px;
+}
+details[open] summary {
+    margin-bottom: 12px;
+}
+.help-link {
+    display: block;
+    margin-top: 15px;
+}
 </style>
 </head>
 <body>
 <header><div class="head"><div class="brand">Lillachatten</div><div class="muted">Ett eget rum för gemenskap</div></div></header>
 <main>
 <section><h1>Ett eget rum för gemenskap</h1><p><strong>Gratis. Reklamfri. Privat.</strong></p><p>En gratis, reklamfri app för familjer, vänner och små grupper. Dela inlägg och bilder, diskutera ämnen och skicka privata meddelanden.</p><p>Skapa en egen grupp eller ansök om medlemskap i en befintlig grupp. Varje grupp kan ha upp till 20 medlemmar.</p></section>
-<section aria-labelledby="download-heading"><h2 id="download-heading">Hämta Lillachatten</h2><p class="muted">Mac, Windows och Android är tillgängliga för test. iPhone och iPad kommer.</p>
+<section aria-labelledby="download-heading"><h2 id="download-heading">Hämta Lillachatten</h2><p><a href="#installation">Installationsanvisningar</a> · <a href="#komigang">Kom igång</a></p><p class="muted">Mac, Windows och Android är tillgängliga för test. iPhone och iPad kommer.</p>
 <div class="platform"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M10 19h4"/></svg><div><strong>iPhone och iPad</strong><small>App Store</small></div><span class="status">Länk kommer</span></div>
 <div class="platform"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M10 19h4"/></svg><div><strong>Android</strong><small>Signerad APK · 9,5 MB</small></div><a class="status download" href="https://github.com/olofhess/lillachatten-downloads/releases/download/android-V3.0.1/Lillachatten-V3-Android.apk">Ladda ner</a></div>
 <div class="platform"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="13" rx="1"/><path d="M4 16l-2 4h20l-2-4"/></svg><div><strong>Mac</strong><small>Intel och Apple silicon · macOS 15+ · 1,5 MB</small></div><a class="status download" href="https://github.com/olofhess/lillachatten-downloads/releases/download/mac-v3.0.2/Lillachatten-3.0.1-Mac.dmg">Ladda ner</a></div>
 <div class="platform"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="1"/><path d="M12 17v4M7 21h10"/></svg><div><strong>Windows 11</strong><small>Testversion 3.0.1 · 107 MB</small></div><a class="status download" href="https://github.com/olofhess/lillachatten-downloads/releases/download/windows-v3.0.1/Lillachatten-3.0.1.exe">Ladda ner</a></div>
+</section>
+
+<section id="installation">
+<h2>Installera Lillachatten</h2>
+<p class="muted">Välj vilken typ av enhet du använder.</p>
+
+<details>
+<summary>iPhone och iPad</summary>
+<p>Version 3 kommer att finnas i App Store.</p>
+<ol>
+<li>Öppna App Store.</li>
+<li>Sök efter Lillachatten.</li>
+<li>Tryck på Hämta och öppna appen när V3 finns tillgänglig.</li>
+</ol>
+</details>
+
+<details>
+<summary>Android</summary>
+<ol>
+<li>Öppna lillachatten.se i telefonens webbläsare.</li>
+<li>Tryck på Ladda ner för Android.</li>
+<li>Öppna den nedladdade APK-filen.</li>
+<li>Om telefonen frågar, tillåt installation från webbläsaren för denna betrodda fil.</li>
+<li>Installera och öppna Lillachatten.</li>
+<li>Återställ gärna installationstillståndet efteråt.</li>
+</ol>
+<p>Har du redan en äldre testversion installerad? Avinstallera den inte utan att först kontrollera hur dina data kan bevaras.</p>
+</details>
+
+<details>
+<summary>Mac</summary>
+<p>Kräver macOS 15 eller senare. Fungerar med Intel och Apple silicon.</p>
+<ol>
+<li>Tryck på Ladda ner för Mac.</li>
+<li>Dubbelklicka på den nedladdade DMG-filen.</li>
+<li>Dra Lillachatten till mappen Program (Applications).</li>
+<li>Öppna Lillachatten från mappen Program.</li>
+</ol>
+<p>Appen är signerad och notariserad av Apple.</p>
+</details>
+
+<details>
+<summary>Windows 11</summary>
+<ol>
+<li>Tryck på Ladda ner för Windows.</li>
+<li>Dubbelklicka på den nedladdade EXE-filen.</li>
+<li>Följ installationsanvisningarna.</li>
+<li>Starta Lillachatten från skrivbordet eller Startmenyn.</li>
+</ol>
+<p>Java ingår i installationspaketet.</p>
+<p>Windows kan visa en säkerhetsvarning eftersom testversionen ännu inte är digitalt signerad. Fortsätt endast om filen kommer från vår officiella hemsida och du litar på den.</p>
+</details>
+</section>
+
+<section id="komigang">
+<h2>Kom igång med Lillachatten</h2>
+
+<details>
+<summary>Registrera dig</summary>
+<p>Starta Lillachatten och ange ditt namn. Du behöver inte skapa ett konto med e-postadress och lösenord.</p>
+</details>
+
+<details>
+<summary>Skapa en egen grupp</summary>
+<p>Välj att skapa en ny grupp och ge gruppen ett namn. Du blir gruppens administratör. Berätta för dina vänner vad gruppen heter.</p>
+</details>
+
+<details>
+<summary>Gå med i en befintlig grupp</summary>
+<p>Sök efter gruppens namn och ansök om medlemskap. Gruppens administratör godkänner din ansökan.</p>
+</details>
+
+<details>
+<summary>Skriv ditt första inlägg</summary>
+<p>Välj din grupp och skapa ett nytt inlägg. Du kan också bifoga bilder, kommentera och reagera på andras inlägg.</p>
+</details>
+
+<details>
+<summary>Ämnen</summary>
+<p>Du kan märka inlägg med ämnen, till exempel Fiske, Trädgård eller Semester. Det gör det lättare att hitta tidigare inlägg.</p>
+</details>
+
+<details>
+<summary>Privata meddelanden</summary>
+<p>Du kan skicka privata meddelanden till andra medlemmar. Meddelandena visas inte i gruppens gemensamma flöde.</p>
+</details>
+
+<details>
+<summary>Använd flera egna enheter</summary>
+<p>Med syskonkoppling kan du ansluta flera egna enheter till samma identitet på plattformar där funktionen stöds.</p>
+<p>Registrera inte en ny identitet om du vill fortsätta som samma person.</p>
+</details>
+
+<details>
+<summary>Hur många kan vara med?</summary>
+<p>Varje grupp kan ha upp till 20 medlemmar. Du kan vara medlem i flera olika grupper.</p>
+</details>
+
+<details>
+<summary>Måste jag alltid vara uppkopplad?</summary>
+<p>Nej. Dina inlägg sparas lokalt. När internetanslutningen återkommer kan appen synkronisera med övriga gruppmedlemmar.</p>
+</details>
+
+<details>
+<summary>Vad kostar det?</summary>
+<p>Lillachatten är gratis och reklamfri. Inga abonnemang krävs.</p>
+</details>
+
 </section>
 <section><h2>Lillachatten Webb</h2><p>Den befintliga webbapplikationen är separat från V3.</p><a href="/webb">Öppna Lillachatten Webb</a></section>
 <footer>lillachatten.se · <a href="/privacy.html">Integritetspolicy för webbversionen</a></footer>
