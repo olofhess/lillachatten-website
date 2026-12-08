@@ -33,10 +33,64 @@ details[open] summary {
     display: block;
     margin-top: 15px;
 }
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 6px #172c4410;
+}
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 16px;
+}
+nav a {
+    padding: 9px 12px;
+    border-radius: 7px;
+    background: #f0f3f7;
+    color: #2458a6;
+    font-size: .9rem;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+}
+nav a.active {
+    background: #2458a6;
+    color: white;
+}
+nav a:hover:not(.active) {
+    background: #e2e8f2;
+}
+[hidden] {
+    display: none !important;
+}
+@media(max-width:500px) {
+    nav {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 5px;
+    }
+    nav a {
+        text-align: center;
+        padding: 9px 4px;
+        font-size: .83rem;
+    }
+}
 </style>
 </head>
 <body>
-<header><div class="head"><div class="brand">Lillachatten</div><div class="muted">Ett eget rum för gemenskap</div></div></header>
+<header><div class="head"><div class="brand">Lillachatten</div><div class="muted">Ett eget rum för gemenskap</div>
+<nav id="mainnav" aria-label="Huvudmeny">
+<a href="#start">Start</a>
+<a href="#installation">Installation</a>
+<a href="#komigang">Kom igång</a>
+<a href="#hjalpchatt">Hjälpchatt</a>
+<a href="#kontakt">Kontakt</a>
+<a href="#servicelogg">Servicelogg</a>
+</nav>
+</div></header>
 <main>
 <section><h1>Ett eget rum för gemenskap</h1><p><strong>Gratis. Reklamfri. Privat.</strong></p><p>En gratis, reklamfri app för familjer, vänner och små grupper. Dela inlägg och bilder, diskutera ämnen och skicka privata meddelanden.</p><p>Skapa en egen grupp eller ansök om medlemskap i en befintlig grupp. Varje grupp kan ha upp till 20 medlemmar.</p></section>
 <section aria-labelledby="download-heading"><h2 id="download-heading">Hämta Lillachatten</h2><p><a href="#installation">Installationsanvisningar</a> · <a href="#komigang">Kom igång</a></p><p class="muted">Mac, Windows och Android är tillgängliga för test. iPhone och iPad kommer.</p>
@@ -155,6 +209,16 @@ details[open] summary {
 </section>
 <section><h2>Lillachatten Webb</h2><p>Den befintliga webbapplikationen är separat från V3.</p><a href="/webb">Öppna Lillachatten Webb</a></section>
 
+
+<section id="hjalpchatt">
+<h2>Lillachattens hjälpreda</h2>
+<p>Här kommer vår intelligenta hjälpchatt.</p>
+<p>Du kommer att kunna ställa frågor med egna ord
+och få hjälp anpassad till din telefon eller dator.</p>
+<p>Tills vidare hittar du hjälp under
+<a href="#komigang">Kom igång</a>
+eller genom att <a href="#kontakt">kontakta oss</a>.</p>
+</section>
 <section id="kontakt">
 <h2>Kontakt och support</h2>
 
@@ -212,5 +276,43 @@ distributionsportal för Lillachatten V3.</p>
 </section>
 <footer>lillachatten.se · <a href="/privacy.html">Integritetspolicy för webbversionen</a></footer>
 </main>
+
+<script>
+(function () {
+    const pages = [
+        "start", "installation", "komigang",
+        "hjalpchatt", "kontakt", "servicelogg"
+    ];
+
+    const sections = document.querySelectorAll("main > section");
+    const links = document.querySelectorAll("#mainnav a");
+
+    function showPage() {
+        let page = location.hash.substring(1);
+        if (!pages.includes(page)) page = "start";
+
+        sections.forEach(section => {
+            const owner = pages.includes(section.id)
+                ? section.id : "start";
+            section.hidden = owner !== page;
+        });
+
+        links.forEach(link => {
+            const active = link.hash === "#" + page;
+            link.classList.toggle("active", active);
+            if (active) {
+                link.setAttribute("aria-current", "page");
+            } else {
+                link.removeAttribute("aria-current");
+            }
+        });
+
+        window.scrollTo(0, 0);
+    }
+
+    window.addEventListener("hashchange", showPage);
+    showPage();
+})();
+</script>
 </body>
 </html>
